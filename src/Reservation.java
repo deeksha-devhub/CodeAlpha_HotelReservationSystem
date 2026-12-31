@@ -1,9 +1,11 @@
+// Stores the details of one booking
 public class Reservation {
     private String bookingId;
     private String guestName;
     private Room room;
     private int numOfNights;
 
+    // Creates a new booking
     public Reservation(String bookingId, String guestName,
                        Room room, int numOfNights) {
         this.bookingId = bookingId;

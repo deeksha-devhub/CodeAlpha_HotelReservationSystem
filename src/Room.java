@@ -1,3 +1,4 @@
+// Stores the details of one room
 public class Room {
     public enum Category{
         STANDARD, DELUXE, SUITE;
@@ -7,6 +8,7 @@ public class Room {
     private double pricePerNight;
     private boolean available;
 
+    // Creates a new room
     public Room(int roomNumber, Category category, double pricePerNight){
         this.roomNumber = roomNumber;
         this.category = category;
@@ -18,6 +20,7 @@ public class Room {
         return roomNumber;
     }
 
+    // Setter: mark the room free or booked
     public Category getCategory() {
         return category;
     }
