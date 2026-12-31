@@ -20,4 +20,34 @@ public class Hotel {
             }
         }
     }
+    private Room findRoom(int roomNumber){
+        for(Room room: rooms){
+            if(room.getRoomNumber() == roomNumber){
+                return room;
+            }
+        }
+        return null;
+    }
+    public void bookRoom(String guestName, int roomNumber, int nights){
+        Room room = findRoom(roomNumber);
+         if(room == null){
+             System.out.println("Room not found");
+             return;
+         }
+         if(! room.isAvailable()){
+             System.out.println("Room already booked");
+             return;
+         }
+        if (nights <= 0) {
+            System.out.println("Nights must be at least 1");
+            return;
+        }
+
+        String bookingId = "B" + roomNumber;
+        Reservation reservation = new Reservation(bookingId, guestName, room, nights);
+        reservations.add(reservation);
+        room.setAvailable(false);
+        System.out.println("Booked: " + reservation);
+
+    }
 }

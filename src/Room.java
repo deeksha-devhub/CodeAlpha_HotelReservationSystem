@@ -31,7 +31,7 @@ public class Room {
     }
 
     //Setter: changes when a room is booked or cancelled
-    public void setAvailabile(boolean availabile){
+    public void setAvailable(boolean availabile){
         this.available = availabile;
     }
 
