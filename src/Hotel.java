@@ -48,6 +48,16 @@ public class Hotel {
         reservations.add(reservation);
         room.setAvailable(false);
         System.out.println("Booked: " + reservation);
-
+    }
+    public void cancelBooking(String bookingId){
+        for(Reservation reservation : reservations){
+            if(reservation.getBookingId().equalsIgnoreCase(bookingId)){
+                reservation.getRoom().setAvailable(true);
+                reservations.remove(reservation);
+                System.out.println("Booking cancelled");
+                return;
+            }
+        }
+        System.out.println("Booking not found");
     }
 }
